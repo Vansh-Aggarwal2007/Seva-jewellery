@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Exact display serif font from reference site (served with ACAO: * for this client demo).
+   Before commercial launch, purchase a commercial license for Aire Pro or swap in a licensed font. */
+@font-face {
+  font-family: "Aire Pro";
+  src: url("https://seedjewelry.com/cdn/shop/t/117/assets/AirePro-Regular.woff") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Aire Pro", "Times New Roman", serif;
+  --font-heading: "Aire Pro", "Times New Roman", serif;
+  --font-subheading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Poppins", system-ui, -apple-system, sans-serif;
+
+  --color-seva-forest: #304f48;
+  --color-seva-banner: #2f5148;
+  --color-seva-ink: #162924;
+  --color-seva-sage: #4d7e70;
+  --color-seva-muted: #6b716e;
+  --color-seva-linen: #f5f1e6;
+  --color-seva-blush: #f7f3f2;
+  --color-seva-champagne: #e8d3a8;
+  --color-seva-gold: #eeca99;
+  --color-seva-border: #e3e0d8;
+  --color-seva-border-dark: #d0cdc4;
+  --color-seva-alert: #e84a2a;
+}
+
+:root {
+  --seed-font-heading: "Aire Pro", "Times New Roman", serif;
+  --seed-font-subheading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --text-font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    font-family: var(--text-font-family);
+    color: var(--color-seva-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2 {
+    font-family: var(--seed-font-heading);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0em;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--seed-font-subheading);
+    font-weight: 500;
+    letter-spacing: 0em;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+/* Signature luxury pill button matching reference typography metrics */
+.seva-pill-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 15px 28px;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seva-pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  border-radius: 999px;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seva-pill-btn:hover::before,
+.seva-pill-btn:focus-visible::before {
+  transform: translateY(0%);
+}
+
+.seva-pill-btn:active {
+  transform: scale(0.98);
+}
+
+.seva-pill-btn--primary {
+  background-color: var(--color-seva-ink);
+  color: #ffffff;
+  border: 1px solid var(--color-seva-ink);
+}
+.seva-pill-btn--primary::before {
+  background-color: var(--color-seva-forest);
+}
+.seva-pill-btn--primary:hover {
+  border-color: var(--color-seva-forest);
+}
+
+.seva-pill-btn--light {
+  background-color: #ffffff;
+  color: var(--color-seva-ink);
+  border: 1px solid #ffffff;
+}
+.seva-pill-btn--light::before {
+  background-color: var(--color-seva-champagne);
+}
+.seva-pill-btn--light:hover {
+  border-color: var(--color-seva-champagne);
+}
+
+.seva-pill-btn--hero {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 15px 30px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.seva-pill-btn--hero::before {
+  background-color: #ffffff;
+}
+.seva-pill-btn--hero:hover {
+  color: #0b1814;
+  border-color: #ffffff;
+}
+
+.seva-pill-btn--outline {
+  background-color: transparent;
+  color: var(--color-seva-ink);
+  border: 1px solid rgba(22, 41, 36, 0.35);
+}
+.seva-pill-btn--outline::before {
+  background-color: var(--color-seva-ink);
+}
+.seva-pill-btn--outline:hover {
+  color: #ffffff;
+  border-color: var(--color-seva-ink);
+}
+
+/* Native CSS Scroll-Driven Animations with @supports & reduced-motion guard */
+@keyframes scroll-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .seva-scroll-progress {
+      transform-origin: 0 50%;
+      animation: scroll-progress-grow auto linear both;
+      animation-timeline: scroll(block root);
+    }
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-seva-linen);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(48, 79, 72, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-seva-forest);
+}
